@@ -778,4 +778,86 @@ extension LocalizationKitTests {
             XCTAssertFalse(motivation.developerCacheSummary.isEmpty)
         }
     }
+
+    func testPasswordResetAndProfileSavedStringsAcrossLocales() {
+        let expectations: [(String, [KeyPath<CommonStrings, String>: (String, String)])] = [
+            (
+                "en",
+                [
+                    \.authButtonVerifyPassword: ("auth.button.verify_password", "Verify Password"),
+                    \.authButtonSendResetLink: ("auth.button.send_reset_link", "Send Reset Link"),
+                    \.authInstructionTooManyPasswordAttempts: (
+                        "auth.instruction.too_many_password_attempts",
+                        "Too many incorrect attempts. You can send a password reset link to your email."
+                    ),
+                    \.errorsInvalidCurrentPassword: (
+                        "errors.invalid_current_password",
+                        "Incorrect current password. Please try again."
+                    ),
+                    \.errorsResetLinkExpired: (
+                        "errors.reset_link_expired",
+                        "This password reset link is invalid or has expired. Please request a new one."
+                    ),
+                    \.authStatusProfileSaved: ("auth.status.profile_saved", "Profile saved")
+                ]
+            ),
+            (
+                "fr",
+                [
+                    \.authButtonVerifyPassword: ("auth.button.verify_password", "Vérifier le mot de passe"),
+                    \.authButtonSendResetLink: (
+                        "auth.button.send_reset_link",
+                        "Envoyer le lien de réinitialisation"
+                    ),
+                    \.authInstructionTooManyPasswordAttempts: (
+                        "auth.instruction.too_many_password_attempts",
+                        "Trop de tentatives incorrectes. "
+                            + "Vous pouvez envoyer un lien de réinitialisation de mot de passe "
+                            + "à votre adresse e-mail."
+                    ),
+                    \.errorsInvalidCurrentPassword: (
+                        "errors.invalid_current_password",
+                        "Mot de passe actuel incorrect. Veuillez réessayer."
+                    ),
+                    \.errorsResetLinkExpired: (
+                        "errors.reset_link_expired",
+                        "Ce lien de réinitialisation de mot de passe est invalide ou a expiré. "
+                            + "Veuillez en demander un nouveau."
+                    ),
+                    \.authStatusProfileSaved: ("auth.status.profile_saved", "Profil enregistré")
+                ]
+            ),
+            (
+                "ar",
+                [
+                    \.authButtonVerifyPassword: ("auth.button.verify_password", "التحقق من كلمة المرور"),
+                    \.authButtonSendResetLink: ("auth.button.send_reset_link", "إرسال رابط إعادة التعيين"),
+                    \.authInstructionTooManyPasswordAttempts: (
+                        "auth.instruction.too_many_password_attempts",
+                        "محاولات خاطئة كثيرة جداً. "
+                            + "يمكنك إرسال رابط إعادة تعيين كلمة المرور إلى بريدك الإلكتروني."
+                    ),
+                    \.errorsInvalidCurrentPassword: (
+                        "errors.invalid_current_password",
+                        "كلمة المرور الحالية غير صحيحة. يرجى المحاولة مرة أخرى."
+                    ),
+                    \.errorsResetLinkExpired: (
+                        "errors.reset_link_expired",
+                        "رابط إعادة تعيين كلمة المرور هذا غير صالح أو منتهي الصلاحية. يرجى طلب رابط جديد."
+                    ),
+                    \.authStatusProfileSaved: ("auth.status.profile_saved", "تم حفظ الملف الشخصي")
+                ]
+            )
+        ]
+
+        for (localeId, expectedEntries) in expectations {
+            let controller = LocalizationController(initialLocale: Locale(identifier: localeId))
+            let common = CommonStrings(provider: controller)
+            for (keyPath, (rawKey, expectedValue)) in expectedEntries {
+                XCTAssertEqual(common[keyPath: keyPath], expectedValue)
+                XCTAssertEqual(controller.string(rawKey), expectedValue)
+                XCTAssertEqual(String(keyPath, in: common), expectedValue)
+            }
+        }
+    }
 }

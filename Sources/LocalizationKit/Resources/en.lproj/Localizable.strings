@@ -24,6 +24,7 @@
 "auth.field.last_name" = "Last Name";
 "auth.field.phone_optional" = "Phone Number (Optional)";
 "auth.button.save_profile" = "Save Profile";
+"auth.status.profile_saved" = "Profile saved";
 "auth.section.security" = "Security";
 "auth.button.change_password" = "Change Password";
 "auth.title.change_password" = "Change Password";
@@ -34,6 +35,8 @@
 "auth.button.resend_otp" = "Resend OTP";
 "auth.status.otp_sent" = "Code sent to your email";
 "auth.button.update_password" = "Update Password";
+"auth.button.verify_password" = "Verify Password";
+"auth.button.send_reset_link" = "Send Reset Link";
 "auth.section.ecosystem_apps" = "Our Apps";
 "auth.apps.open" = "Open";
 "auth.apps.motivation_daily" = "Motivation Daily";
@@ -46,6 +49,7 @@
 "auth.status.please_wait" = "Please wait";
 "auth.instruction.password_requirements" = "Use at least 8 characters. Passwords must match.";
 "auth.instruction.reset_email_sent" = "We’ll email you a link to choose a new password. Open it on this device.";
+"auth.instruction.too_many_password_attempts" = "Too many incorrect attempts. You can send a password reset link to your email.";
 
 /* Account */
 "account.title" = "Account";
@@ -60,6 +64,8 @@
 "errors.network_unreachable" = "Network connection lost. Please check your internet connection.";
 "errors.invalid_credentials" = "Invalid email or password. Please try again.";
 "errors.session_expired" = "Your session has expired. Please sign in again.";
+"errors.invalid_current_password" = "Incorrect current password. Please try again.";
+"errors.reset_link_expired" = "This password reset link is invalid or has expired. Please request a new one.";
 "errors.account_deletion_failed" = "Unable to delete account at this time. Please retry.";
 "errors.recoverable_retry" = "Try Again";
 "errors.recoverable_dismiss" = "Dismiss";

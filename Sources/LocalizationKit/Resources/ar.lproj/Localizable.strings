@@ -47,6 +47,8 @@
 
 "auth.button.save_profile" = "حفظ الملف الشخصي";
 
+"auth.status.profile_saved" = "تم حفظ الملف الشخصي";
+
 "auth.section.security" = "الأمان";
 
 "auth.button.change_password" = "تغيير كلمة المرور";
@@ -66,6 +68,10 @@
 "auth.status.otp_sent" = "تم إرسال الرمز إلى بريدك الإلكتروني";
 
 "auth.button.update_password" = "تحديث كلمة المرور";
+
+"auth.button.verify_password" = "التحقق من كلمة المرور";
+
+"auth.button.send_reset_link" = "إرسال رابط إعادة التعيين";
 
 "auth.section.ecosystem_apps" = "تطبيقاتنا";
 
@@ -91,6 +97,8 @@
 
 "auth.instruction.reset_email_sent" = "سنرسل لك رابطاً عبر البريد الإلكتروني لاختيار كلمة مرور جديدة. افتحه على هذا الجهاز.";
 
+"auth.instruction.too_many_password_attempts" = "محاولات خاطئة كثيرة جداً. يمكنك إرسال رابط إعادة تعيين كلمة المرور إلى بريدك الإلكتروني.";
+
 /* Account */
 "account.title" = "الحساب";
 
@@ -112,6 +120,10 @@
 "errors.invalid_credentials" = "البريد الإلكتروني أو كلمة المرور غير صحيحة. يرجى المحاولة مرة أخرى.";
 
 "errors.session_expired" = "انتهت صلاحية جلستك. يرجى تسجيل الدخول مرة أخرى.";
+
+"errors.invalid_current_password" = "كلمة المرور الحالية غير صحيحة. يرجى المحاولة مرة أخرى.";
+
+"errors.reset_link_expired" = "رابط إعادة تعيين كلمة المرور هذا غير صالح أو منتهي الصلاحية. يرجى طلب رابط جديد.";
 
 "errors.account_deletion_failed" = "تعذر حذف الحساب في الوقت الحالي. يرجى إعادة المحاولة.";
 
