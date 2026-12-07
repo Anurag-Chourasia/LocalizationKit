@@ -47,6 +47,8 @@
 
 "auth.button.save_profile" = "Enregistrer le profil";
 
+"auth.status.profile_saved" = "Profil enregistré";
+
 "auth.section.security" = "Sécurité";
 
 "auth.button.change_password" = "Changer le mot de passe";
@@ -66,6 +68,10 @@
 "auth.status.otp_sent" = "Code envoyé à votre adresse e-mail";
 
 "auth.button.update_password" = "Mettre à jour le mot de passe";
+
+"auth.button.verify_password" = "Vérifier le mot de passe";
+
+"auth.button.send_reset_link" = "Envoyer le lien de réinitialisation";
 
 "auth.section.ecosystem_apps" = "Nos applications";
 
@@ -91,6 +97,8 @@
 
 "auth.instruction.reset_email_sent" = "Nous vous enverrons un lien pour choisir un nouveau mot de passe. Ouvrez-le sur cet appareil.";
 
+"auth.instruction.too_many_password_attempts" = "Trop de tentatives incorrectes. Vous pouvez envoyer un lien de réinitialisation de mot de passe à votre adresse e-mail.";
+
 /* Account */
 "account.title" = "Compte";
 
@@ -112,6 +120,10 @@
 "errors.invalid_credentials" = "E-mail ou mot de passe invalide. Veuillez réessayer.";
 
 "errors.session_expired" = "Votre session a expiré. Veuillez vous reconnecter.";
+
+"errors.invalid_current_password" = "Mot de passe actuel incorrect. Veuillez réessayer.";
+
+"errors.reset_link_expired" = "Ce lien de réinitialisation de mot de passe est invalide ou a expiré. Veuillez en demander un nouveau.";
 
 "errors.account_deletion_failed" = "Impossible de supprimer le compte pour le moment. Veuillez réessayer.";
 

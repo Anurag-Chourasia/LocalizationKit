@@ -100,6 +100,7 @@ public struct CommonStrings: Sendable {
     public var authFieldLastName: String { provider.string("auth.field.last_name") }
     public var authFieldPhoneOptional: String { provider.string("auth.field.phone_optional") }
     public var authButtonSaveProfile: String { provider.string("auth.button.save_profile") }
+    public var authStatusProfileSaved: String { provider.string("auth.status.profile_saved") }
     public var authSectionSecurity: String { provider.string("auth.section.security") }
     public var authButtonChangePassword: String { provider.string("auth.button.change_password") }
     public var authTitleChangePassword: String { provider.string("auth.title.change_password") }
@@ -110,6 +111,8 @@ public struct CommonStrings: Sendable {
     public var authButtonResendOtp: String { provider.string("auth.button.resend_otp") }
     public var authStatusOtpSent: String { provider.string("auth.status.otp_sent") }
     public var authButtonUpdatePassword: String { provider.string("auth.button.update_password") }
+    public var authButtonVerifyPassword: String { provider.string("auth.button.verify_password") }
+    public var authButtonSendResetLink: String { provider.string("auth.button.send_reset_link") }
     public var authSectionEcosystemApps: String { provider.string("auth.section.ecosystem_apps") }
     public var authAppsOpen: String { provider.string("auth.apps.open") }
     public var authAppsMotivationDaily: String { provider.string("auth.apps.motivation_daily") }
@@ -122,6 +125,7 @@ public struct CommonStrings: Sendable {
     public var authStatusPleaseWait: String { provider.string("auth.status.please_wait") }
     public var authInstructionPasswordRequirements: String { provider.string("auth.instruction.password_requirements") }
     public var authInstructionResetEmailSent: String { provider.string("auth.instruction.reset_email_sent") }
+    public var authInstructionTooManyPasswordAttempts: String { provider.string("auth.instruction.too_many_password_attempts") }
     public var accountTitle: String { provider.string("account.title") }
     public var accountSignedIn: String { provider.string("account.signed_in") }
     public var accountDeleteConfirmationTitle: String { provider.string("account.delete_confirmation_title") }
@@ -132,6 +136,8 @@ public struct CommonStrings: Sendable {
     public var errorsNetworkUnreachable: String { provider.string("errors.network_unreachable") }
     public var errorsInvalidCredentials: String { provider.string("errors.invalid_credentials") }
     public var errorsSessionExpired: String { provider.string("errors.session_expired") }
+    public var errorsInvalidCurrentPassword: String { provider.string("errors.invalid_current_password") }
+    public var errorsResetLinkExpired: String { provider.string("errors.reset_link_expired") }
     public var errorsAccountDeletionFailed: String { provider.string("errors.account_deletion_failed") }
     public var retry: String { provider.string("errors.recoverable_retry") }
     public var dismiss: String { provider.string("errors.recoverable_dismiss") }
