@@ -108,7 +108,7 @@
 
 "account.delete_confirmation_action" = "Supprimer définitivement le compte";
 
-"account.delete_confirmation_message" = "Cette action supprimera définitivement votre identité cloud et vos enregistrements. Cette action est irréversible.";
+"account.delete_confirmation_message" = "Cette action supprimera définitivement votre compte et les données cloud associées dans toutes les apps de l’écosystème (MyTV, ShowBook et Motivation Daily) et vous en déconnectera. Cette action est irréversible.";
 
 "account.delete_footer_notice" = "Supprime définitivement vos identifiants de compte et les enregistrements cloud associés sur l'ensemble de ce portfolio.";
 
@@ -914,6 +914,18 @@
 "auth.provider.continue_with.google" = "Continuer avec Google";
 
 "auth.provider.continue_with.github" = "Continuer avec GitHub";
+
+"auth.sso.continue_with" = "Continuer avec %@";
+
+"auth.sso.confirm_title" = "Se connecter à %@ ?";
+
+"auth.sso.confirm_message" = "Continuer la connexion à %1$@ avec votre compte %2$@ (%3$@) ?";
+
+"auth.sso.confirm_action" = "Continuer";
+
+"auth.sso.unavailable" = "L’application sélectionnée n’est plus connectée. Veuillez vous reconnecter.";
+
+"auth.sso.failed" = "Impossible de finaliser la connexion entre applications. Veuillez réessayer.";
 
 "profile.app_information" = "Informations sur l’application";
 

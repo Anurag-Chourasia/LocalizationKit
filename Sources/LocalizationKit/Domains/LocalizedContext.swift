@@ -210,6 +210,12 @@ public struct CommonStrings: Sendable {
     public var authProviderContinueWithApple: String { provider.string("auth.provider.continue_with.apple") }
     public var authProviderContinueWithGoogle: String { provider.string("auth.provider.continue_with.google") }
     public var authProviderContinueWithGithub: String { provider.string("auth.provider.continue_with.github") }
+    public var authSsoContinueWith: String { provider.string("auth.sso.continue_with") }
+    public var authSsoConfirmTitle: String { provider.string("auth.sso.confirm_title") }
+    public var authSsoConfirmMessage: String { provider.string("auth.sso.confirm_message") }
+    public var authSsoConfirmAction: String { provider.string("auth.sso.confirm_action") }
+    public var authSsoUnavailable: String { provider.string("auth.sso.unavailable") }
+    public var authSsoFailed: String { provider.string("auth.sso.failed") }
     public var profileAppInformation: String { provider.string("profile.app_information") }
     public var profileVersion: String { provider.string("profile.version") }
     public var profileDisclaimer: String { provider.string("profile.disclaimer") }

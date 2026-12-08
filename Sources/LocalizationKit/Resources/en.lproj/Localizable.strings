@@ -56,7 +56,7 @@
 "account.signed_in" = "Signed in";
 "account.delete_confirmation_title" = "Delete Account?";
 "account.delete_confirmation_action" = "Delete Account Permanently";
-"account.delete_confirmation_message" = "This will permanently remove your cloud identity and records. You cannot undo this action.";
+"account.delete_confirmation_message" = "This will permanently delete your account and associated cloud data across all ecosystem apps (MyTV, ShowBook, and Motivation Daily) and sign you out of them. You cannot undo this action.";
 "account.delete_footer_notice" = "Permanently deletes your account credentials and associated cloud records across this portfolio.";
 "account.done" = "Done";
 
@@ -604,6 +604,12 @@
 "auth.provider.continue_with.apple" = "Continue with Apple";
 "auth.provider.continue_with.google" = "Continue with Google";
 "auth.provider.continue_with.github" = "Continue with GitHub";
+"auth.sso.continue_with" = "Continue with %@";
+"auth.sso.confirm_title" = "Sign in to %@?";
+"auth.sso.confirm_message" = "Continue signing in to %1$@ using your %2$@ account (%3$@)?";
+"auth.sso.confirm_action" = "Continue";
+"auth.sso.unavailable" = "The selected app is no longer signed in. Please sign in again.";
+"auth.sso.failed" = "Could not complete cross-app sign-in. Please try again.";
 
 "profile.app_information" = "App Information";
 "profile.version" = "Version";

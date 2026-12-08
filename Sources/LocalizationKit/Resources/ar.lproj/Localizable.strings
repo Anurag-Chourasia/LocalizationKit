@@ -108,7 +108,7 @@
 
 "account.delete_confirmation_action" = "حذف الحساب نهائياً";
 
-"account.delete_confirmation_message" = "سيؤدي هذا إلى إزالة هويتك وسجلاتك السحابية نهائياً. لا يمكنك التراجع عن هذا الإجراء.";
+"account.delete_confirmation_message" = "سيؤدي هذا إلى حذف حسابك وبياناتك السحابية المرتبطة نهائيًا عبر جميع تطبيقات المنظومة (MyTV وShowBook وMotivation Daily) وتسجيل خروجك منها. لا يمكنك التراجع عن هذا الإجراء.";
 
 "account.delete_footer_notice" = "يحذف بيانات اعتماد حسابك والسجلات السحابية المرتبطة به عبر هذا الحافظة نهائياً.";
 
@@ -914,6 +914,18 @@
 "auth.provider.continue_with.google" = "المتابعة باستخدام Google";
 
 "auth.provider.continue_with.github" = "المتابعة باستخدام GitHub";
+
+"auth.sso.continue_with" = "المتابعة باستخدام %@";
+
+"auth.sso.confirm_title" = "تسجيل الدخول إلى %@؟";
+
+"auth.sso.confirm_message" = "هل تريد متابعة تسجيل الدخول إلى %1$@ باستخدام حسابك في %2$@ (%3$@)؟";
+
+"auth.sso.confirm_action" = "متابعة";
+
+"auth.sso.unavailable" = "لم يعد التطبيق المحدد مسجلاً للدخول. يرجى تسجيل الدخول مرة أخرى.";
+
+"auth.sso.failed" = "تعذر إكمال تسجيل الدخول عبر التطبيقات. يرجى المحاولة مرة أخرى.";
 
 "profile.app_information" = "معلومات التطبيق";
 
