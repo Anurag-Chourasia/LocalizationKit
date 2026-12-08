@@ -860,4 +860,146 @@ extension LocalizationKitTests {
             }
         }
     }
+
+    func testDeleteAccountConfirmationMessageAcrossLocales() {
+        let expectations: [(String, String)] = [
+            (
+                "en",
+                "This will permanently delete your account and associated cloud data across all "
+                    + "ecosystem apps (MyTV, ShowBook, and Motivation Daily) and sign you out of them. "
+                    + "You cannot undo this action."
+            ),
+            (
+                "fr",
+                "Cette action supprimera définitivement votre compte et les données cloud associées "
+                    + "dans toutes les apps de l’écosystème (MyTV, ShowBook et Motivation Daily) "
+                    + "et vous en déconnectera. Cette action est irréversible."
+            ),
+            (
+                "ar",
+                "سيؤدي هذا إلى حذف حسابك وبياناتك السحابية المرتبطة نهائيًا عبر جميع تطبيقات المنظومة "
+                    + "(MyTV وShowBook وMotivation Daily) وتسجيل خروجك منها. لا يمكنك التراجع عن هذا الإجراء."
+            )
+        ]
+
+        for (localeId, expectedMessage) in expectations {
+            let controller = LocalizationController(initialLocale: Locale(identifier: localeId))
+            let common = CommonStrings(provider: controller)
+            let resolved = common.accountDeleteConfirmationMessage
+            XCTAssertEqual(resolved, expectedMessage)
+            XCTAssertEqual(controller.string("account.delete_confirmation_message"), expectedMessage)
+            XCTAssertEqual(String(\.accountDeleteConfirmationMessage, in: common), expectedMessage)
+            XCTAssertTrue(resolved.contains("MyTV"))
+            XCTAssertTrue(resolved.contains("ShowBook"))
+            XCTAssertTrue(resolved.contains("Motivation Daily"))
+        }
+    }
+
+    func testCrossAppSSOStringsAndFormattingAcrossLocales() {
+        let expectations: [(String, [KeyPath<CommonStrings, String>: (String, String)])] = [
+            (
+                "en",
+                [
+                    \.authSsoContinueWith: ("auth.sso.continue_with", "Continue with %@"),
+                    \.authSsoConfirmTitle: ("auth.sso.confirm_title", "Sign in to %@?"),
+                    \.authSsoConfirmMessage: (
+                        "auth.sso.confirm_message",
+                        "Continue signing in to %1$@ using your %2$@ account (%3$@)?"
+                    ),
+                    \.authSsoConfirmAction: ("auth.sso.confirm_action", "Continue"),
+                    \.authSsoUnavailable: (
+                        "auth.sso.unavailable",
+                        "The selected app is no longer signed in. Please sign in again."
+                    ),
+                    \.authSsoFailed: (
+                        "auth.sso.failed",
+                        "Could not complete cross-app sign-in. Please try again."
+                    )
+                ]
+            ),
+            (
+                "fr",
+                [
+                    \.authSsoContinueWith: ("auth.sso.continue_with", "Continuer avec %@"),
+                    \.authSsoConfirmTitle: ("auth.sso.confirm_title", "Se connecter à %@ ?"),
+                    \.authSsoConfirmMessage: (
+                        "auth.sso.confirm_message",
+                        "Continuer la connexion à %1$@ avec votre compte %2$@ (%3$@) ?"
+                    ),
+                    \.authSsoConfirmAction: ("auth.sso.confirm_action", "Continuer"),
+                    \.authSsoUnavailable: (
+                        "auth.sso.unavailable",
+                        "L’application sélectionnée n’est plus connectée. Veuillez vous reconnecter."
+                    ),
+                    \.authSsoFailed: (
+                        "auth.sso.failed",
+                        "Impossible de finaliser la connexion entre applications. Veuillez réessayer."
+                    )
+                ]
+            ),
+            (
+                "ar",
+                [
+                    \.authSsoContinueWith: ("auth.sso.continue_with", "المتابعة باستخدام %@"),
+                    \.authSsoConfirmTitle: ("auth.sso.confirm_title", "تسجيل الدخول إلى %@؟"),
+                    \.authSsoConfirmMessage: (
+                        "auth.sso.confirm_message",
+                        "هل تريد متابعة تسجيل الدخول إلى %1$@ باستخدام حسابك في %2$@ (%3$@)؟"
+                    ),
+                    \.authSsoConfirmAction: ("auth.sso.confirm_action", "متابعة"),
+                    \.authSsoUnavailable: (
+                        "auth.sso.unavailable",
+                        "لم يعد التطبيق المحدد مسجلاً للدخول. يرجى تسجيل الدخول مرة أخرى."
+                    ),
+                    \.authSsoFailed: (
+                        "auth.sso.failed",
+                        "تعذر إكمال تسجيل الدخول عبر التطبيقات. يرجى المحاولة مرة أخرى."
+                    )
+                ]
+            )
+        ]
+
+        let formattedExpectations: [(String, String, String, String)] = [
+            (
+                "en",
+                "Continue with MyTV",
+                "Sign in to ShowBook?",
+                "Continue signing in to ShowBook using your MyTV account (user@example.com)?"
+            ),
+            (
+                "fr",
+                "Continuer avec MyTV",
+                "Se connecter à ShowBook ?",
+                "Continuer la connexion à ShowBook avec votre compte MyTV (user@example.com) ?"
+            ),
+            (
+                "ar",
+                "المتابعة باستخدام \u{2068}MyTV\u{2069}",
+                "تسجيل الدخول إلى \u{2068}ShowBook\u{2069}؟",
+                "هل تريد متابعة تسجيل الدخول إلى \u{2068}ShowBook\u{2069} باستخدام حسابك في "
+                    + "\u{2068}MyTV\u{2069} (\u{2068}user@example.com\u{2069})؟"
+            )
+        ]
+
+        for (localeId, expectedEntries) in expectations {
+            let controller = LocalizationController(initialLocale: Locale(identifier: localeId))
+            let common = CommonStrings(provider: controller)
+            for (keyPath, (rawKey, expectedValue)) in expectedEntries {
+                XCTAssertEqual(common[keyPath: keyPath], expectedValue)
+                XCTAssertEqual(controller.string(rawKey), expectedValue)
+                XCTAssertEqual(String(keyPath, in: common), expectedValue)
+            }
+        }
+
+        for (localeId, expectedContinue, expectedTitle, expectedMessage) in formattedExpectations {
+            let controller = LocalizationController(initialLocale: Locale(identifier: localeId))
+            let common = CommonStrings(provider: controller)
+            XCTAssertEqual(common.string(\.authSsoContinueWith, "MyTV"), expectedContinue)
+            XCTAssertEqual(common.string(\.authSsoConfirmTitle, "ShowBook"), expectedTitle)
+            XCTAssertEqual(
+                common.string(\.authSsoConfirmMessage, "ShowBook", "MyTV", "user@example.com"),
+                expectedMessage
+            )
+        }
+    }
 }
