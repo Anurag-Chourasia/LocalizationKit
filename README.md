@@ -7,7 +7,7 @@ Strongly typed, locale-aware string resolution, dynamic runtime language switchi
 ![Toolchain](https://img.shields.io/badge/Xcode-27.1-purple)
 ![CI](https://img.shields.io/badge/CI-Passing-brightgreen)
 ![SwiftLint](https://img.shields.io/badge/SwiftLint-0.65.1%20Strict-green)
-![Version](https://img.shields.io/badge/Release-v0.8.1-blueviolet)
+![Version](https://img.shields.io/badge/Release-v0.13.0-blueviolet)
 ![Zero Dependencies](https://img.shields.io/badge/Dependencies-Zero%20(Pure%20Foundation)-success)
 ![Languages](https://img.shields.io/badge/Languages-en%20%7C%20fr%20%7C%20ar-informational)
 ![License](https://img.shields.io/badge/License-MIT-lightgrey)
@@ -39,10 +39,11 @@ flowchart TD
     Provider --> Formatters["LocalizedFormatters (Locale-Aware Interpolation)"]
 ```
 
-### Architectural Tenets:
+### Architectural Tenets (`v0.13.0` — `538` Keys, `100.00%` Coverage):
 1. **Zero External Dependencies (IOS-68)**: Operates strictly on Apple's `Foundation`. Does not couple to external networking, storage, or UI libraries.
 2. **Deterministic Fallback Hierarchy**: Resolves translations through active user locale -> base language (English) -> raw key string fallback, preventing unrendered text or application crashes.
 3. **Bundle Independence**: Automatically resolves whether resources live inside the main application bundle, a test bundle, or an embedded Swift Package resource bundle.
+4. **KeyPath-First & 100% Coverage Gate**: Exposes `CommonStrings`, `MyTVStrings`, `ShowBookStrings`, and `MotivationStrings` (`538` localized keys across `en`, `fr`, `ar`, including staged password-change, reset-link, cross-app SSO, and associated-account deletion warnings) verified at **100.00%** line and branch coverage.
 
 ---
 
